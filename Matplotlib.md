@@ -268,3 +268,123 @@ plt.show()
 - To analyze advertising cost and profit.
 - To identify outliers in datasets.
 - To understand relationships between numerical columns.
+
+
+# Matplotlib – Histogram Plot
+
+## 1. Definition
+
+A Histogram is a type of graph used to show the frequency distribution of numerical data using rectangular bars.
+
+It helps us understand how numerical data is distributed across different ranges or intervals.
+
+**Example:** Showing the distribution of students' exam marks.
+
+## 2. Importance
+
+- Helps understand the distribution of numerical data.
+- Shows how frequently values occur within different ranges.
+- Helps identify data concentration.
+- Helps identify the spread of data.
+- Helps identify skewness in data.
+- Helps detect unusual data patterns.
+- Useful in Data Analysis and Data Science.
+- Helps understand whether data is normally distributed.
+
+## 3. Basic Syntax
+
+```python
+plt.hist(x, bins=None)
+```
+
+**Explanation:**
+
+- `x` – Numerical dataset.
+- `bins` – Divides numerical data into different groups or intervals.
+
+**Example:**
+
+```python
+import matplotlib.pyplot as plt
+
+marks = [10, 20, 25, 30, 35, 40, 45, 50, 55, 60,
+         65, 70, 75, 80, 90]
+
+plt.hist(marks)
+
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.title("Students Marks Distribution")
+
+plt.show()
+```
+
+## 4. All Important Functions and Parameters
+
+| Function / Parameter | Description |
+|---|---|
+| `plt.hist()` | Creates a histogram. |
+| `plt.xlabel()` | Sets X-axis label. |
+| `plt.ylabel()` | Sets Y-axis label. |
+| `plt.title()` | Sets chart title. |
+| `plt.show()` | Displays the histogram. |
+| `plt.legend()` | Displays the legend. |
+| `plt.xticks()` | Sets X-axis tick positions and labels. |
+| `plt.yticks()` | Sets Y-axis tick positions and labels. |
+| `plt.grid()` | Displays grid lines. |
+| `plt.xlim()` | Sets X-axis limits. |
+| `plt.ylim()` | Sets Y-axis limits. |
+| `bins` | Controls the number or boundaries of intervals. |
+| `range` | Sets the minimum and maximum data range. |
+| `density` | Displays probability density instead of frequency. |
+| `weights` | Assigns weights to individual data values. |
+| `cumulative` | Creates a cumulative histogram. |
+| `bottom` | Sets the bottom position of histogram bars. |
+| `histtype` | Changes the histogram style. |
+| `align` | Controls the alignment of bars. |
+| `orientation` | Changes vertical or horizontal orientation. |
+| `rwidth` | Controls the relative width of bars. |
+| `log` | Uses a logarithmic scale for the frequency axis. |
+| `color` | Changes the bar color. |
+| `edgecolor` | Changes the border color. |
+| `linewidth` | Controls border thickness. |
+| `linestyle` | Changes the border line style. |
+| `alpha` | Controls transparency. |
+| `label` | Gives a name to the histogram. |
+| `stacked` | Stacks multiple histograms on top of each other. |
+| `facecolor` | Sets the face color of histogram patches. |
+
+## Difference Between Bar Plot And Histogram Plot
+
+| Bar Plot | Histogram |
+|---|---|
+| Used for categorical data. | Used for numerical data. |
+| Bars usually have gaps. | Bars usually have no gaps. |
+| Compares different categories. | Shows frequency distribution. |
+| Order of categories can be changed. | Numerical intervals follow numerical order. |
+| Example: Sales of products. | Example: Distribution of marks. |
+
+## 25. Types of Distribution in Histogram
+
+### 1. Normal Distribution
+
+Data is distributed symmetrically around the center. It looks like a bell-shaped curve.
+
+### 2. Right-Skewed Distribution (Positive Skewness)
+
+Most values are concentrated on the left side, with a long tail on the right side.
+
+### 3. Left-Skewed Distribution (Negative Skewness)
+
+Most values are concentrated on the right side, with a long tail on the left side.
+
+## 26. When to Use Histogram?
+
+- To understand the distribution of numerical data.
+- To analyze students' marks distribution.
+- To analyze employees' salary distribution.
+- To understand the age distribution of people.
+- To analyze product price distribution.
+- To identify data concentration and spread.
+- To detect skewness and unusual patterns.
+
