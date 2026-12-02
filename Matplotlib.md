@@ -388,3 +388,138 @@ Most values are concentrated on the right side, with a long tail on the left sid
 - To identify data concentration and spread.
 - To detect skewness and unusual patterns.
 
+# Matplotlib – Pie Chart
+
+## 1. Definition
+
+A Pie Chart is a type of chart used to represent data as a circular graph divided into different slices.
+
+Each slice represents a category's proportion or percentage of the total data.
+
+**Example:** Showing the percentage of students who like Python, Java, C, and C++.
+
+## 2. Importance
+
+- Shows percentages of different categories.
+- Helps understand parts of a whole.
+- Makes data easy to understand.
+- Helps compare the contribution of different categories.
+- Useful in Data Analysis and Data Science.
+- Helps identify the largest and smallest categories.
+
+## 3. When to Use Pie Chart?
+
+- To show the percentage of sales by product.
+- To show the percentage of students using different programming languages.
+- To analyze payment methods.
+- To show market share of different companies.
+- To understand category-wise contributions.
+- To represent budget distribution.
+
+## 4. Basic Syntax
+
+```python
+plt.pie(x)
+```
+
+**Explanation:**
+
+- `x` – Numerical data used to create the pie chart.
+
+**Example:**
+
+```python
+import matplotlib.pyplot as plt
+
+x = [10, 20, 30, 40, 50]
+
+plt.pie(x)
+
+plt.show()
+```
+
+## 5. Pie Chart with Labels
+
+We can use the `labels` parameter to give names to different slices.
+
+```python
+import matplotlib.pyplot as plt
+
+x = [10, 20, 30, 40, 50]
+y = ['C', 'C++', 'Python', 'Java', 'DSA']
+
+plt.pie(x, labels=y)
+
+plt.show()
+```
+
+**Explanation:**
+
+- `x` – Numerical values.
+- `labels` – Names of different categories.
+
+## 6. All Important Functions and Parameters
+
+| Function / Parameter | Description |
+|---|---|
+| `plt.pie()` | Creates a pie chart. |
+| `plt.title()` | Sets the chart title. |
+| `plt.show()` | Displays the pie chart. |
+| `plt.legend()` | Displays the legend. |
+| `plt.savefig()` | Saves the pie chart. |
+| `labels` | Gives names to different slices. |
+| `colors` | Changes the colors of slices. |
+| `autopct` | Displays percentage values on slices. |
+| `explode` | Separates a particular slice from the pie. |
+| `shadow` | Adds a shadow effect. |
+| `radius` | Controls the size of the pie chart. |
+| `startangle` | Sets the starting angle of the pie chart. |
+| `counterclock` | Controls the direction of slices. |
+| `wedgeprops` | Customizes the appearance of slices. |
+| `textprops` | Customizes the text properties. |
+| `center` | Sets the center position of the pie chart. |
+| `normalize` | Normalizes the values to create a complete pie chart. |
+| `pctdistance` | Controls the position of percentage text. |
+| `labeldistance` | Controls the position of category labels. |
+
+**Important Positions:**
+
+| Position | Description |
+|---|---|
+| `'upper right'` | Top right |
+| `'upper left'` | Top left |
+| `'lower right'` | Bottom right |
+| `'lower left'` | Bottom left |
+| `'center'` | Center |
+| `'center left'` | Center left |
+| `'center right'` | Center right |
+| `'upper center'` | Top center |
+| `'lower center'` | Bottom center |
+
+### `bbox_to_anchor`
+
+**Definition:** The `bbox_to_anchor` parameter is used to place the legend at a specific position.
+
+**Syntax:**
+
+```python
+plt.legend(loc='center left', bbox_to_anchor=(1, 0.5))
+```
+
+**Explanation:**
+
+- `x` – Controls the horizontal position.
+- `y` – Controls the vertical position.
+
+**Common Positions:**
+
+| Value | Position |
+|---|---|
+| `(1, 0.5)` | Right side |
+| `(0, 0.5)` | Left side |
+| `(0.5, 1)` | Top |
+| `(0.5, 0)` | Bottom |
+| `(1.2, 0.5)` | More right |
+| `(0.5, 1.2)` | More top |
+
+
