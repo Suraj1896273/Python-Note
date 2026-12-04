@@ -2469,6 +2469,58 @@ print(s.bfill().tolist())  # [10, 30, 30]
 - Mode is useful for categorical data.
 - Choose replacement values carefully because they can affect data analysis.
 
+# Pandas `duplicated()` Function
 
+## 1. What is `duplicated()`?
+
+- `duplicated()` is a Pandas function.
+- It is used to find duplicate (repeated) rows in a DataFrame.
+- It returns `True` for duplicate rows and `False` for unique rows.
+
+## 2. Syntax
+
+```python
+df.duplicated()
+```
+
+## 3. Example
+
+```python
+import pandas as pd
+
+data = {
+    'Name': ['Rahul', 'Amit', 'Rahul', 'Riya'],
+    'Age': [20, 21, 20, 22],
+    'Marks': [80, 75, 80, 90]
+}
+
+df = pd.DataFrame(data)
+
+print(df.duplicated())
+```
+
+**Output:**
+
+```text
+0    False
+1    False
+2     True
+3    False
+dtype: bool
+```
+
+**Explanation:**
+
+- Row 0: Unique row → `False`
+- Row 1: Unique row → `False`
+- Row 2: Same as row 0 → `True`
+- Row 3: Unique row → `False`
+
+## 7. Difference Between `duplicated()` and `drop_duplicates()`
+
+| Function | Use |
+|---|---|
+| `duplicated()` | Finds duplicate rows |
+| `drop_duplicates()` | Removes duplicate rows |
 
 
