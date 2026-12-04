@@ -2523,4 +2523,387 @@ dtype: bool
 | `duplicated()` | Finds duplicate rows |
 | `drop_duplicates()` | Removes duplicate rows |
 
+## Level 6
+
+# Pandas `sort_values()` Function
+
+## 1. What is `sort_values()`?
+
+- `sort_values()` is a Pandas function.
+- It is used to sort data in a DataFrame.
+- We can sort data in ascending or descending order.
+- We can sort data using one column or multiple columns.
+
+**Example:**
+
+- Ascending Order: Small to Large (10, 20, 30, 40)
+- Descending Order: Large to Small (40, 30, 20, 10)
+
+---
+
+## 2. Syntax
+
+```python
+df.sort_values(
+    by,
+    axis=0,
+    ascending=True,
+    inplace=False,
+    na_position='last'
+)
+```
+
+### Important Parameters
+
+| Parameter | Description |
+|---|---|
+| `by` | Column name used for sorting |
+| `axis=0` | Sort rows (default) |
+| `axis=1` | Sort columns |
+| `ascending=True` | Sort from small to large (default) |
+| `ascending=False` | Sort from large to small |
+| `inplace=True` | Modify the original DataFrame |
+| `inplace=False` | Return a new sorted DataFrame (default) |
+| `na_position='first'` | Put missing values first |
+| `na_position='last'` | Put missing values last (default) |
+
+---
+
+## 3. Example DataFrame
+
+```python
+import pandas as pd
+
+data = {
+    'Name': ['Rahul', 'Amit', 'Riya', 'Suman'],
+    'Age': [22, 20, 21, 23],
+    'Marks': [75, 90, 65, 85]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+**Output:**
+
+| | Name | Age | Marks |
+|---|---|---:|---:|
+| 0 | Rahul | 22 | 75 |
+| 1 | Amit | 20 | 90 |
+| 2 | Riya | 21 | 65 |
+| 3 | Suman | 23 | 85 |
+
+---
+
+## 4. Ascending Order
+
+Ascending means sorting values from small to large.
+
+**Example:**
+
+```python
+df.sort_values(by='Marks')
+```
+
+**Output:**
+
+| | Name | Age | Marks |
+|---|---|---:|---:|
+| 2 | Riya | 21 | 65 |
+| 0 | Rahul | 22 | 75 |
+| 3 | Suman | 23 | 85 |
+| 1 | Amit | 20 | 90 |
+
+**Explanation:**
+
+- First: 65
+- Second: 75
+- Third: 85
+- Fourth: 90
+
+
+### Difference Between `sort_values()` and `sort_index()`
+
+| Function | Purpose |
+|---|---|
+| `sort_values()` | Sorts data using column values |
+| `sort_index()` | Sorts data using index labels |
+
+## 11. Important Points to Remember
+
+1. `sort_values()` is used to sort DataFrame values.
+2. `by` specifies the column name.
+3. `ascending=True` means Small to Large.
+4. `ascending=False` means Large to Small.
+5. We can sort using multiple columns.
+6. `inplace=True` modifies the original DataFrame.
+7. `na_position` controls the position of missing values.
+8. `sort_values()` does not change the original DataFrame by default.
+9. `sort_index()` sorts data using index labels.
+
+---
+
+## 12. Quick Revision
+
+| Code | Meaning |
+|---|---|
+| `df.sort_values(by='Marks')` | Sort Marks in ascending order |
+| `df.sort_values(by='Marks', ascending=False)` | Sort Marks in descending order |
+| `df.sort_values(by=['Age', 'Marks'])` | Sort using multiple columns |
+| `df.sort_values(by='Marks', inplace=True)` | Modify the original DataFrame |
+| `df.sort_values(by='Marks', na_position='first')` | Put missing values first |
+| `df.sort_index()` | Sort using index labels |
+
+
+# Pandas `rank()` Function
+
+## 1. What is `rank()`?
+
+- `rank()` is a Pandas function.
+- It is used to assign a rank to each value in a Series or DataFrame.
+- It helps us find the 1st, 2nd, 3rd position, etc.
+- It is useful for ranking students, products, employees, sales, and more.
+
+## 2. Syntax
+
+```python
+df['column'].rank(
+    ascending=True,
+    method='average'
+)
+```
+
+## 3. Example DataFrame
+
+```python
+import pandas as pd
+
+data = {
+    'Name': ['Rahul', 'Amit', 'Riya', 'Suman', 'Raj'],
+    'Marks': [75, 90, 65, 85, 80]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+**Output:**
+
+| | Name | Marks |
+|---|---|---:|
+| 0 | Rahul | 75 |
+| 1 | Amit | 90 |
+| 2 | Riya | 65 |
+| 3 | Suman | 85 |
+| 4 | Raj | 80 |
+
+---
+
+## 4. Basic `rank()`
+
+```python
+df['Rank'] = df['Marks'].rank()
+
+print(df)
+```
+
+**Output:**
+
+| | Name | Marks | Rank |
+|---|---|---:|---:|
+| 0 | Rahul | 75 | 2.0 |
+| 1 | Amit | 90 | 5.0 |
+| 2 | Riya | 65 | 1.0 |
+| 3 | Suman | 85 | 4.0 |
+| 4 | Raj | 80 | 3.0 |
+
+**Explanation:**
+
+- By default, `ascending=True`.
+- The smallest value gets Rank 1.
+- The largest value gets the last rank.
+
+---
+
+## 5. Descending Rank
+
+If we want the highest value to get Rank 1, use `ascending=False`.
+
+```python
+df['Rank'] = df['Marks'].rank(ascending=False)
+
+print(df)
+```
+
+**Output:**
+
+| | Name | Marks | Rank |
+|---|---|---:|---:|
+| 0 | Rahul | 75 | 3.0 |
+| 1 | Amit | 90 | 1.0 |
+| 2 | Riya | 65 | 5.0 |
+| 3 | Suman | 85 | 2.0 |
+| 4 | Raj | 80 | 4.0 |
+
+**Remember:**
+
+- `ascending=True` = Smallest value gets Rank 1.
+- `ascending=False` = Largest value gets Rank 1.
+
+---
+
+## 6. `method` Parameter
+
+The `method` parameter decides how to assign ranks when two or more values are equal (tied).
+
+Example:
+
+```python
+marks = pd.Series([90, 80, 80, 70])
+```
+
+### A. `method='average'` (Default)
+
+Gives the average rank to equal values.
+
+```python
+marks.rank(method='average', ascending=False)
+```
+
+**Output:**
+
+```text
+0    1.0
+1    2.5
+2    2.5
+3    4.0
+```
+
+Explanation:
+
+- 90 gets Rank 1.
+- Both 80 values get the average of Rank 2 and 3 = 2.5.
+- 70 gets Rank 4.
+
+### B. `method='min'`
+
+Gives the smallest rank to equal values.
+
+```python
+marks.rank(method='min', ascending=False)
+```
+
+**Output:**
+
+```text
+0    1.0
+1    2.0
+2    2.0
+3    4.0
+```
+
+### C. `method='max'`
+
+Gives the largest rank to equal values.
+
+```python
+marks.rank(method='max', ascending=False)
+```
+
+**Output:**
+
+```text
+0    1.0
+1    3.0
+2    3.0
+3    4.0
+```
+
+### D. `method='first'`
+
+Gives ranks according to the original order of the values.
+
+```python
+marks.rank(method='first', ascending=False)
+```
+
+**Output:**
+
+```text
+0    1.0
+1    2.0
+2    3.0
+3    4.0
+```
+
+### E. `method='dense'`
+
+Gives equal ranks to equal values without leaving gaps in the next rank.
+
+```python
+marks.rank(method='dense', ascending=False)
+```
+
+**Output:**
+
+```text
+0    1.0
+1    2.0
+2    2.0
+3    3.0
+```
+
+### Difference Between Ranking Methods
+
+| Method | Output |
+|---|---|
+| `average` | 1, 2.5, 2.5, 4 |
+| `min` | 1, 2, 2, 4 |
+| `max` | 1, 3, 3, 4 |
+| `first` | 1, 2, 3, 4 |
+| `dense` | 1, 2, 2, 3 |
+
+---
+
+## 7. Important Parameters
+
+| Parameter | Description |
+|---|---|
+| `ascending=True` | Smallest value gets Rank 1 |
+| `ascending=False` | Largest value gets Rank 1 |
+| `method='average'` | Gives average rank to tied values |
+| `method='min'` | Gives the smallest rank to tied values |
+| `method='max'` | Gives the largest rank to tied values |
+| `method='first'` | Ranks according to original order |
+| `method='dense'` | Gives consecutive ranks without gaps |
+| `na_option='keep'` | Keeps missing values as NaN (default) |
+---
+
+## 11. Important Points to Remember
+
+1. `rank()` assigns a rank to each value.
+2. By default, `ascending=True`.
+3. `ascending=False` gives Rank 1 to the highest value.
+4. `method` controls how equal values are ranked.
+5. `dense` does not leave gaps in ranks.
+6. `sort_values()` sorts DataFrame rows.
+7. We can use `rank()` and `sort_values()` together.
+8. By default, `rank()` returns floating-point ranks.
+
+---
+
+## 12. Quick Revision
+
+| Code | Meaning |
+|---|---|
+| `df['Marks'].rank()` | Rank in ascending order |
+| `df['Marks'].rank(ascending=False)` | Rank in descending order |
+| `df['Marks'].rank(method='dense')` | Dense ranking |
+| `df['Marks'].rank(method='min')` | Minimum rank for tied values |
+| `df.sort_values(by='Marks')` | Sort Marks in ascending order |
+| `df.sort_values(by='Marks', ascending=False)` | Sort Marks in descending order |
+
+---
 
